@@ -1,0 +1,17 @@
+description: Microchip MCP4921 12-bit DAC module
+compatible: "microchip,mcp4921"
+
+include: [spi-device.yaml]
+
+properties:
+  ldac-gpios:
+    type: phandle-array
+    description: LDAC pin configuration
+
+  dac-gain:
+    type: int
+    default: 1
+    enum:
+      - 1
+      - 2
+    description:  Gain selection 1 for 1x (Vout = Vref * D/4096), 2 for 2x (Vout = 2 * Vref * D/4096)

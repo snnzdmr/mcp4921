@@ -1,0 +1,21 @@
+config MCP4921
+    bool "Microchip MCP4921 DAC driver"
+    default y
+    depends on SPI
+    depends on GPIO
+    help
+      Enable support for the Microchip MCP4921 12-bit SPI DAC.
+      This driver allows controlling the analog output voltage 
+      via SPI and an optional LDAC pin.
+
+if MCP4921
+
+config MCP4921_LOG_LEVEL
+    int "MCP4921 driver log level"
+    range 0 4
+    default 3
+    help
+      Set the logging level for the MCP4921 driver:
+      0: None, 1: Error, 2: Warning, 3: Info, 4: Debug
+
+endif # MCP4921
